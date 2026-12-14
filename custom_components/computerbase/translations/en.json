@@ -1,0 +1,154 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up ComputerBase",
+        "description": "Choose the ComputerBase feeds ({seite}) to show in Home Assistant. News and tests & reports keep the entity IDs of the former YAML package (sensor.computerbase_news, sensor.computerbase_artikel).",
+        "data": {
+          "feeds": "Feeds",
+          "intervall": "Polling interval"
+        },
+        "data_description": {
+          "feeds": "Each feed becomes a device with the list of posts, the latest post and an event for automations. Besides news, tests & reports and downloads there is one feed per topic.",
+          "intervall": "In minutes."
+        }
+      }
+    },
+    "error": {
+      "kein_feed": "Please choose at least one feed.",
+      "nicht_erreichbar": "computerbase.de cannot be reached right now. Please try again later.",
+      "ungueltiger_feed": "The response from computerbase.de is not a valid feed."
+    },
+    "abort": {
+      "single_instance_allowed": "ComputerBase is already set up. Feeds can be changed via “Configure”."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Adjust ComputerBase",
+        "description": "Add or remove feeds.",
+        "data": {
+          "feeds": "Feeds",
+          "intervall": "Polling interval"
+        },
+        "data_description": {
+          "feeds": "Each feed becomes a device with the list of posts, the latest post and an event for automations. Besides news, tests & reports and downloads there is one feed per topic.",
+          "intervall": "In minutes."
+        }
+      }
+    },
+    "error": {
+      "kein_feed": "Please choose at least one feed."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "beitraege": {
+        "name": "Posts",
+        "state_attributes": {
+          "entries": {
+            "name": "Posts"
+          },
+          "feed": {
+            "name": "Feed"
+          },
+          "feed_name": {
+            "name": "Feed name"
+          },
+          "letzter_fehler": {
+            "name": "Last error"
+          }
+        }
+      },
+      "neuester_beitrag": {
+        "name": "Latest post",
+        "state_attributes": {
+          "link": {
+            "name": "Link"
+          },
+          "zusammenfassung": {
+            "name": "Summary"
+          },
+          "veroeffentlicht": {
+            "name": "Published"
+          },
+          "art": {
+            "name": "Type"
+          },
+          "kategorie": {
+            "name": "Topic"
+          },
+          "autor": {
+            "name": "Author"
+          },
+          "bild": {
+            "name": "Image"
+          },
+          "feed": {
+            "name": "Feed"
+          },
+          "feed_name": {
+            "name": "Feed name"
+          }
+        }
+      }
+    },
+    "event": {
+      "neuer_beitrag": {
+        "name": "New post",
+        "state_attributes": {
+          "event_type": {
+            "name": "Type",
+            "state": {
+              "news": "News",
+              "test": "Test",
+              "bericht": "Report",
+              "download": "Download"
+            }
+          },
+          "titel": {
+            "name": "Title"
+          },
+          "link": {
+            "name": "Link"
+          },
+          "zusammenfassung": {
+            "name": "Summary"
+          },
+          "veroeffentlicht": {
+            "name": "Published"
+          },
+          "art": {
+            "name": "Type"
+          },
+          "kategorie": {
+            "name": "Topic"
+          },
+          "autor": {
+            "name": "Author"
+          },
+          "bild": {
+            "name": "Image"
+          },
+          "feed": {
+            "name": "Feed"
+          },
+          "feed_name": {
+            "name": "Feed name"
+          }
+        }
+      }
+    },
+    "number": {
+      "anzahl": {
+        "name": "Number of posts"
+      }
+    }
+  },
+  "exceptions": {
+    "abruf_fehlgeschlagen": {
+      "message": "None of the selected computerbase.de feeds could be fetched."
+    }
+  }
+}

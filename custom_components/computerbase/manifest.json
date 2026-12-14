@@ -1,0 +1,19 @@
+{
+  "domain": "computerbase",
+  "name": "ComputerBase",
+  "after_dependencies": [
+    "frontend",
+    "http"
+  ],
+  "codeowners": [
+    "@rony-x2"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/rony-x2/computerbase-home-assistant",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/rony-x2/computerbase-home-assistant/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

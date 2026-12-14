@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ComputerBase für Home Assistant – Proof of Concept</title>
+  <meta name="description" content="{{BESCHREIBUNG}}">
+  <link rel="canonical" href="{{SEITE}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="poc.deutschkaemer.info">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="ComputerBase für Home Assistant">
+  <meta property="og:description" content="{{BESCHREIBUNG}}">
+  <meta property="og:url" content="{{SEITE}}">
+  <meta property="og:image" content="{{SEITE}}og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ComputerBase für Home Assistant – News, Tests und Berichte als Liste im Dashboard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="dark light">
+  <meta name="darkreader-lock">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0f1115">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="seite.css?v={{V_CSS}}">
+{{SCHEMA}}
+</head>
+<body>
+  <header class="kopf">
+    <div class="rahmen">
+      <a class="marke" href="/">poc<span>.deutschkaemer.info</span></a>
+      <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnavigation">{{ikon:menue:ikon auf}}{{ikon:schliessen:ikon zu}}<span class="menue-wort">Menü</span></button>
+      <nav id="hauptnavigation" aria-label="Hauptnavigation">
+        <a href="#installieren">Installieren</a>
+        <a href="#karte">Karte</a>
+        <a href="#automationen">Automationen</a>
+        <a href="#beispiele">Beispiele</a>
+        <a href="#feeds">Feeds</a>
+        <a href="#quelltext">Quelltext</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="/">Alle PoCs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="rahmen">
+    <section class="buehne">
+      <div class="buehne-text">
+        <p class="kicker">Proof of Concept · Home Assistant</p>
+        <h1 class="mit-zeichen">{{ZEICHEN}}<span>ComputerBase für Home Assistant</span></h1>
+        <p class="lead">News, Tests, Berichte und Downloads von ComputerBase im eigenen Smart Home: als gemeinsame Liste im Dashboard mit Art, Uhrzeit, Schlagzeile und kurzem Anrisstext, Feeds zum Ein- und Ausblenden und einem Regler für die Anzahl – und mit Ereignissen für Automationen, sobald ein neuer Beitrag erscheint.</p>
+        <p class="adresse-titel">Installieren im Terminal von Home Assistant</p>
+        <div class="adresse befehl"><code id="befehl">{{BEFEHL}}</code><button class="kopieren" type="button" data-kopie="befehl">Kopieren</button></div>
+        <p class="klein">Danach Home Assistant neu starten und unter Geräte &amp; Dienste „ComputerBase“ hinzufügen. Oder über den <a href="#installieren">Marketplace</a>.</p>
+        <div class="anbieter"><span>Enthält</span>
+          <a href="#karte">{{ikon:karte}}Dashboard-Karte</a>
+          <a href="#karte">{{ikon:regler}}Regler</a>
+          <a href="#automationen">{{ikon:blitz}}Ereignisse</a>
+          <a href="#feeds">{{ikon:rss}}29 Feeds</a>
+        </div>
+      </div>
+
+      <div class="gespraech vorfuehrung">
+        <div class="gespraech-kopf"><span class="lampe"></span>So sieht das aus<span class="v-hinweis">Beispieldaten</span></div>
+        <div class="ha-rahmen">
+          <computerbase-card data-demo></computerbase-card>
+          <noscript><p class="klein">Die Vorführung braucht JavaScript.</p></noscript>
+        </div>
+        <p class="v-fuss">Die echte Karte aus der Integration, mit ausgedachten Beiträgen; Regler und Feed-Schalter funktionieren wie im Dashboard. Im eigenen Home Assistant stehen hier die aktuellen Beiträge von computerbase.de.</p>
+      </div>
+    </section>
+
+    <ul class="kennzahlen" aria-label="Umfang der Integration">
+      <li><b>29</b><span>Feeds zur Wahl, davon 26 Themen</span></li>
+      <li><b>3</b><span>Entitäten je Feed</span></li>
+      <li><b>1</b><span>Ereignis je neuem Beitrag</span></li>
+      <li><b>2</b><span>fertige Automations-Vorlagen</span></li>
+      <li><b>10 min</b><span>Abrufabstand, einstellbar ab 5 min</span></li>
+    </ul>
+
+    <section class="block" id="installieren">
+      <h2>Installieren und einrichten</h2>
+      <p class="breit">Eine eigene Integration, eingerichtet über die Oberfläche und installierbar über den Marketplace. Sie braucht keine weiteren Erweiterungen – feedparser aus dem früheren YAML-Paket ist nicht mehr nötig.</p>
+      <div class="raster drei">
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:paket:ikon logo}}Über den Marketplace</h3>
+          <p class="unter">Home Assistant ab 2026.3, mit Updates</p>
+          <ol class="schritte">
+            <li>Einstellungen → <strong>Marketplace</strong> → Menü ⋮ → <strong>Benutzerdefinierte Repositories</strong>.</li>
+            <li>Adresse <code>{{GITHUB}}</code> eintragen, Typ <strong>Integration</strong>.</li>
+            <li>„ComputerBase“ installieren und Home Assistant neu starten.</li>
+          </ol>
+        </article>
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:konsole:ikon logo}}Im Terminal</h3>
+          <p class="unter">Add-on „Terminal &amp; SSH“ oder eine andere Konsole</p>
+          <pre class="code">{{BEFEHL_ZEILEN}}</pre>
+          <p class="note">Für ein Update denselben Befehl noch einmal.</p>
+        </article>
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:regler:ikon logo}}Einrichten</h3>
+          <p class="unter">Einstellungen → Geräte &amp; Dienste</p>
+          <ol class="schritte">
+            <li><strong>Integration hinzufügen</strong> → „ComputerBase“.</li>
+            <li>Feeds wählen, etwa News, Tests &amp; Berichte und das Thema Grafikkarten.</li>
+            <li>Abrufabstand festlegen. Später über <strong>Konfigurieren</strong> ändern.</li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="hinweisbox umstieg">
+        <h2>{{ikon:pfeil}}Umstieg vom YAML-Paket</h2>
+        <p>Vorher war das Projekt ein YAML-Paket mit zwei feedparser-Sensoren, einem Regler, zwei Schaltern und einer Markdown-Karte. Zum Umstieg die beiden feedparser-Einträge und <code>packages/computerbase.yaml</code> entfernen, Home Assistant neu starten und die Integration einrichten. <code>sensor.computerbase_news</code> und <code>sensor.computerbase_artikel</code> sind danach wieder da, mit denselben Schlüsseln im Attribut <code>entries</code>. Aus <code>input_number.computerbase_count</code> wird <code>number.computerbase_count</code>; die Schalter <code>input_boolean.computerbase_show_news</code> und <code>…_show_artikel</code> ersetzt die Karte selbst.</p>
+      </div>
+
+      <h3 class="zwischen">Was je Feed entsteht</h3>
+      <div class="tabelle-rahmen">
+        <table class="tabelle">
+          <thead><tr><th scope="col">Entität</th><th scope="col">Inhalt</th></tr></thead>
+          <tbody>
+            <tr><td><code>sensor.computerbase_news</code><br><code>sensor.computerbase_&lt;feed&gt;</code></td><td>Zahl der Beiträge; die Beiträge im Attribut <code>entries</code> mit Titel, Link, Zusammenfassung, Zeit, Art, Thema, Autor und Bild</td></tr>
+            <tr><td><code>sensor.computerbase_&lt;feed&gt;_neuester_beitrag</code></td><td>Titel des neuesten Beitrags mit Bild, dazu Link, Zeit, Art und Zusammenfassung – etwa für Widgets und Uhren</td></tr>
+            <tr><td><code>event.computerbase_&lt;feed&gt;_neuer_beitrag</code></td><td>löst je neuem Beitrag aus, mit der Art <code>news</code>, <code>test</code>, <code>bericht</code> oder <code>download</code></td></tr>
+            <tr><td><code>number.computerbase_count</code></td><td>Regler für die Zahl der Beiträge in der Karte (einmal, nicht je Feed)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="klein breit">News und Tests &amp; Berichte behalten die Namen des früheren Pakets; für jeden Feed steht seine Kennung im Namen, also <code>sensor.computerbase_grafikkarten</code> oder <code>event.computerbase_smart_home_neuer_beitrag</code>.</p>
+    </section>
+
+    <section class="block" id="karte">
+      <h2>Die Karte fürs Dashboard</h2>
+      <div class="raster zwei-ungleich">
+        <div>
+          <p class="breit">Die Karte kommt mit der Integration und arbeitet wie die frühere Markdown-Karte: mehrere Feeds in einer gemeinsamen, nach Zeit sortierten Liste, jeder Beitrag mit seiner Art. Die Feeds lassen sich direkt in der Karte ein- und ausblenden. Im Dashboard „Karte hinzufügen“ → „ComputerBase“ wählen; alles lässt sich im Editor einstellen. Auf Wunsch erscheinen die Feeds stattdessen als Reiter.</p>
+          <ul class="merkmale">
+            <li>{{ikon:haken}}<span>Regler für die Anzahl direkt in der Karte</span></li>
+            <li>{{ikon:haken}}<span>Heutige Beiträge mit Uhrzeit, ältere mit Datum</span></li>
+            <li>{{ikon:haken}}<span>Feeds ein- und ausblenden; der Browser merkt sich die Wahl</span></li>
+            <li>{{ikon:haken}}<span>Anrisstext auf 150 Zeichen gekürzt, Vorschaubilder auf Wunsch</span></li>
+            <li>{{ikon:haken}}<span>Ein Beitrag in News und Themen-Feed erscheint nur einmal</span></li>
+            <li>{{ikon:haken}}<span>Farben aus dem aktiven Theme, hell und dunkel</span></li>
+          </ul>
+        </div>
+        <article class="kachel code-kachel">
+          <p class="prog">{{ikon:code}}Karte in YAML</p>
+          <pre class="code">type: custom:computerbase-card
+entities:
+  - sensor.computerbase_news
+  - sensor.computerbase_artikel
+zusammen: true        # eine Liste, sonst Reiter
+regler: true
+anzahl_entitaet: number.computerbase_count
+teaser: true
+art: true             # News, Test, Bericht, Download
+bilder: false</pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="automationen">
+      <h2>Automationen</h2>
+      <p class="breit">Jeder neue Beitrag löst ein Ereignis aus. Die beiden Vorlagen machen daraus mit wenigen Klicks eine Automation; sie liegen nach der Einrichtung unter Einstellungen → Automationen → Blueprints. Beide filtern nach Feeds, Art (News, Tests, Berichte, Downloads) und Stichwörtern. Steht ein Beitrag in mehreren gewählten Feeds, etwa in den News und im Themen-Feed, löst die Automation nur einmal aus.</p>
+      <div class="raster zwei">
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:glocke:ikon logo}}Neuer Beitrag – Benachrichtigung</h3>
+          <p class="unter">an ein Smartphone oder Tablet mit der Home-Assistant-App</p>
+          <p>Schickt Titel, Zusammenfassung und auf Wunsch das Bild; ein Tipp öffnet den Beitrag. Voreingestellt sind News, Tests und Berichte, ohne Downloads.</p>
+          <a class="knopf leise" href="{{IMPORT_BENACHRICHTIGUNG}}">{{ikon:pfeil}}In Home Assistant öffnen</a>
+        </article>
+        <article class="kachel">
+          <h3 class="mit-logo">{{ikon:blitz:ikon logo}}Neuer Beitrag – Aktionen</h3>
+          <p class="unter">für alles andere: Licht, Sprachausgabe, Telegram</p>
+          <p>Führt beliebige Aktionen aus. Darin stehen <code>&#123;&#123; titel &#125;&#125;</code>, <code>&#123;&#123; link &#125;&#125;</code>, <code>&#123;&#123; zusammenfassung &#125;&#125;</code>, <code>&#123;&#123; art &#125;&#125;</code> und <code>&#123;&#123; feed_name &#125;&#125;</code> bereit.</p>
+          <a class="knopf leise" href="{{IMPORT_AKTIONEN}}">{{ikon:pfeil}}In Home Assistant öffnen</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="beispiele">
+      <h2>Anwendungsbeispiele</h2>
+      <p class="breit">Ideen zum Kopieren und Anpassen; Namen wie <code>notify.mobile_app_dein_handy</code> durch die eigenen ersetzen. Die Beispiele nutzen die Schreibweise <code>triggers:</code>/<code>actions:</code> ab Home Assistant 2024.10.</p>
+      <div class="raster zwei beispiele-ha">
+{{BEISPIELE}}
+      </div>
+      <p class="klein breit">Angaben im Ereignis <code>computerbase_neuer_beitrag</code>: <code>titel</code>, <code>link</code>, <code>zusammenfassung</code>, <code>veroeffentlicht</code>, <code>art</code>, <code>kategorie</code>, <code>autor</code>, <code>bild</code>, <code>feed</code>, <code>feed_name</code>, <code>feeds</code> (Feeds, in denen der Beitrag jetzt neu ist) und <code>frueher</code> (Feeds, in denen er schon gemeldet war).</p>
+    </section>
+
+    <section class="block" id="feeds">
+      <h2>Die Feeds zur Auswahl</h2>
+      <div class="raster zwei">
+        <p class="breit">29 Feeds von ComputerBase stehen bei der Einrichtung zur Wahl: News (mit Notizen und Kommentaren), Tests &amp; Berichte, Downloads und 26 Themen von Apps bis Wirtschaft. Je Feed entsteht ein Gerät mit eigener Liste, neuestem Beitrag und Ereignis. Die Art jedes Beitrags – News, Test, Bericht oder Download – leitet die Integration aus Adresse und Titel ab.</p>
+        <article class="kachel">
+          <ul class="feedliste">
+{{FEEDS}}
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="aufbau">
+      <h2>Wie es gemacht ist</h2>
+      <div class="raster zwei aufbau-text">
+        <div>
+          <p>Eine eigene Integration in Python, eingerichtet über die Oberfläche. Ein gemeinsamer Abruf holt alle gewählten Atom-Feeds parallel; fällt einer aus, bleiben die übrigen aktuell. Welche Beiträge schon da waren, speichert die Integration je Feed, damit nach einem Neustart nichts doppelt gemeldet wird.</p>
+          <p>Vorher war das Projekt ein YAML-Paket: feedparser holte zwei Feeds, eine Markdown-Karte mit einem Jinja-Template führte sie zusammen, zwei Schalter blendeten sie ein und aus. Version 1.0.0 ersetzt das durch die Integration, behält aber die Namen und das Attribut <code>entries</code>, damit bestehende Karten weiterlaufen. Die Karte ist ein eigenes Web-Element ohne fremde Bibliotheken; 14 automatische Tests prüfen Abruf, Erkennung neuer Beiträge, Regler und Einrichtung.</p>
+          <p>Schwesterprojekte nach demselben Bauplan sind <a href="/tagesschau-home-assistant/">Tagesschau für Home Assistant</a> und <a href="/meinungsmache-home-assistant/">Meinungsmache für Home Assistant</a>.</p>
+        </div>
+        <div class="hinweisbox">
+          <h2>Quelle und Rechte</h2>
+          <p>Inhalte: <a href="https://www.computerbase.de">computerbase.de</a> (ComputerBase GmbH). Die Beiträge und alle Rechte daran liegen bei ComputerBase; es gelten deren Bedingungen für die öffentlichen Feeds. Die Integration zeigt Titel, einen kurzen Anrisstext und auf Wunsch das Vorschaubild und verlinkt auf den Beitrag.</p>
+          <p><strong>Bearbeitung:</strong> Dennis Deutschkämer. Inoffiziell und nicht mit ComputerBase verbunden. Die Vorführung auf dieser Seite nutzt ausgedachte Beispielbeiträge.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="quelltext">
+      <div class="quelltext">
+        <div class="qt-kopf">
+          <h2 class="mit-logo">{{ikon:code:ikon qt-zeichen}}Offener Quelltext</h2>
+          <p>Integration, Karte, Vorlagen und diese Seite liegen offen auf GitHub – unter MIT-Lizenz, mit Beschreibung auf Deutsch und Englisch. Fehler und Wünsche gern als Issue.</p>
+          <div class="qt-knoepfe">
+            <a class="knopf" href="{{GITHUB}}">{{ikon:code}}Auf GitHub ansehen</a>
+            <a class="knopf leise" href="{{GITHUB}}/releases">Versionen</a>
+          </div>
+          <p class="qt-pfad">github.com/rony-x2/computerbase-home-assistant</p>
+        </div>
+        <ul class="qt-teile">
+          <li><b>Abruf und Erkennung</b><span>Atom-Feeds parallel lesen, neue Beiträge erkennen und einmal melden</span><code>coordinator.py · feed.py</code></li>
+          <li><b>Entitäten</b><span>Sensoren, Ereignis und Regler, Einrichtung über die Oberfläche</span><code>sensor.py · event.py · number.py</code></li>
+          <li><b>Karte</b><span>Web-Element mit Regler, Feed-Schaltern und Editor</span><code>frontend/computerbase-card.js</code></li>
+          <li><b>Vorlagen</b><span>Benachrichtigung und Aktionen</span><code>blueprints/</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="datenschutz">
+      <h2>Datenschutz</h2>
+      <div class="raster drei ds">
+        <div>
+          <h3>Die Integration</h3>
+          <p>Sie läuft vollständig im eigenen Home Assistant und ruft die öffentlichen Feeds direkt bei computerbase.de ab. Dabei sieht ComputerBase, wie bei jedem Seitenaufruf, die IP-Adresse des Anschlusses; mit eingeschalteten Vorschaubildern lädt das Dashboard die Bilder ebenfalls von dort. An Dennis Deutschkämer oder andere Dritte gehen keine Daten.</p>
+        </div>
+        <div>
+          <h3>Diese Seite</h3>
+          <p>Die Vorführung läuft vollständig im Browser mit Beispieldaten und lädt nichts nach. Es wird kein Cookie gesetzt. Die Seite liegt bei der Hetzner Online GmbH, die nur die für den Betrieb nötigen Server-Protokolle führt. Verantwortlich ist Dennis Deutschkämer, Anschrift im <a href="https://plenarprotokolle.digital/impressum.php">Impressum von plenarprotokolle.digital</a>.</p>
+        </div>
+        <div>
+          <h3>GitHub</h3>
+          <p>Der Quelltext liegt bei GitHub (Microsoft). Wer dort ein Issue anlegt oder über den Marketplace installiert, für den gelten die Bedingungen und Datenschutzhinweise von GitHub. Fragen zum Datenschutz bitte an <a href="mailto:dennis@deutschkaemer.info">dennis@deutschkaemer.info</a>.</p>
+          <p class="note">Stand: 14. Dezember 2026.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="rahmen">
+      <p><a href="https://deutschkaemer.info">deutschkaemer.info</a> · <a href="https://www.computerbase.de">computerbase.de</a> · <a href="{{GITHUB}}">Quelltext auf GitHub</a></p>
+    </div>
+  </footer>
+  <script type="application/json" id="demo-daten">{{DEMO_DATEN}}</script>
+  <script src="computerbase-card.js?v={{V_KARTE}}" defer></script>
+  <script src="seite.js?v={{V_JS}}" defer></script>
+</body>
+</html>

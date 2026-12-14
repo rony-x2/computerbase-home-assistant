@@ -1,0 +1,154 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ComputerBase einrichten",
+        "description": "Wähle die Feeds von ComputerBase ({seite}), die in Home Assistant erscheinen sollen. News und Tests & Berichte behalten die Entitäts-IDs des früheren YAML-Pakets (sensor.computerbase_news, sensor.computerbase_artikel).",
+        "data": {
+          "feeds": "Feeds",
+          "intervall": "Abrufabstand"
+        },
+        "data_description": {
+          "feeds": "Je Feed entsteht ein Gerät mit der Liste der Beiträge, dem neuesten Beitrag und einem Ereignis für Automationen. Neben News, Tests & Berichten und Downloads gibt es einen Feed je Thema.",
+          "intervall": "In Minuten."
+        }
+      }
+    },
+    "error": {
+      "kein_feed": "Bitte mindestens einen Feed wählen.",
+      "nicht_erreichbar": "computerbase.de ist gerade nicht erreichbar. Bitte später erneut versuchen.",
+      "ungueltiger_feed": "Die Antwort von computerbase.de ist kein gültiger Feed."
+    },
+    "abort": {
+      "single_instance_allowed": "ComputerBase ist schon eingerichtet. Feeds lassen sich über „Konfigurieren“ ändern."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ComputerBase anpassen",
+        "description": "Feeds hinzufügen oder entfernen.",
+        "data": {
+          "feeds": "Feeds",
+          "intervall": "Abrufabstand"
+        },
+        "data_description": {
+          "feeds": "Je Feed entsteht ein Gerät mit der Liste der Beiträge, dem neuesten Beitrag und einem Ereignis für Automationen. Neben News, Tests & Berichten und Downloads gibt es einen Feed je Thema.",
+          "intervall": "In Minuten."
+        }
+      }
+    },
+    "error": {
+      "kein_feed": "Bitte mindestens einen Feed wählen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "beitraege": {
+        "name": "Beiträge",
+        "state_attributes": {
+          "entries": {
+            "name": "Beiträge"
+          },
+          "feed": {
+            "name": "Feed"
+          },
+          "feed_name": {
+            "name": "Feed-Name"
+          },
+          "letzter_fehler": {
+            "name": "Letzter Fehler"
+          }
+        }
+      },
+      "neuester_beitrag": {
+        "name": "Neuester Beitrag",
+        "state_attributes": {
+          "link": {
+            "name": "Link"
+          },
+          "zusammenfassung": {
+            "name": "Zusammenfassung"
+          },
+          "veroeffentlicht": {
+            "name": "Veröffentlicht"
+          },
+          "art": {
+            "name": "Art"
+          },
+          "kategorie": {
+            "name": "Thema"
+          },
+          "autor": {
+            "name": "Autor"
+          },
+          "bild": {
+            "name": "Bild"
+          },
+          "feed": {
+            "name": "Feed"
+          },
+          "feed_name": {
+            "name": "Feed-Name"
+          }
+        }
+      }
+    },
+    "event": {
+      "neuer_beitrag": {
+        "name": "Neuer Beitrag",
+        "state_attributes": {
+          "event_type": {
+            "name": "Art",
+            "state": {
+              "news": "News",
+              "test": "Test",
+              "bericht": "Bericht",
+              "download": "Download"
+            }
+          },
+          "titel": {
+            "name": "Titel"
+          },
+          "link": {
+            "name": "Link"
+          },
+          "zusammenfassung": {
+            "name": "Zusammenfassung"
+          },
+          "veroeffentlicht": {
+            "name": "Veröffentlicht"
+          },
+          "art": {
+            "name": "Art"
+          },
+          "kategorie": {
+            "name": "Thema"
+          },
+          "autor": {
+            "name": "Autor"
+          },
+          "bild": {
+            "name": "Bild"
+          },
+          "feed": {
+            "name": "Feed"
+          },
+          "feed_name": {
+            "name": "Feed-Name"
+          }
+        }
+      }
+    },
+    "number": {
+      "anzahl": {
+        "name": "Anzahl Beiträge"
+      }
+    }
+  },
+  "exceptions": {
+    "abruf_fehlgeschlagen": {
+      "message": "Keiner der gewählten Feeds von computerbase.de ließ sich abrufen."
+    }
+  }
+}

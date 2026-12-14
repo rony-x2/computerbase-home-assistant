@@ -1,0 +1,156 @@
+# Vorlage der Integration ComputerBase (https://github.com/rony-x2/computerbase-home-assistant)
+blueprint:
+  name: "ComputerBase: Neuer Beitrag – Aktionen"
+  description: >-
+    Führt eigene Aktionen aus, sobald bei ComputerBase ein passender Beitrag erscheint – etwa ein
+    Test zu Grafikkarten oder ein neuer Download. In den Aktionen stehen {{ titel }}, {{ link }},
+    {{ zusammenfassung }}, {{ art }} und {{ feed_name }} bereit.
+  domain: automation
+  author: Dennis Deutschkämer
+  homeassistant:
+    min_version: "2024.10.0"
+  source_url: https://github.com/rony-x2/computerbase-home-assistant/blob/main/custom_components/computerbase/blueprints/neuer_beitrag.yaml
+  input:
+    filter:
+      name: Welche Beiträge?
+      icon: mdi:filter-outline
+      input:
+        feeds:
+          name: Feeds
+          description: >-
+            In welchen Feeds der Beitrag erscheinen muss. Es zählen nur Feeds, die auch in der
+            Integration eingerichtet sind. Ein Beitrag, der in mehreren gewählten Feeds erscheint
+            (etwa in den News und im Themen-Feed), löst nur einmal aus.
+          default: [news, artikel]
+          selector:
+            select:
+              multiple: true
+              mode: dropdown
+              options:
+                - label: News
+                  value: news
+                - label: Tests & Berichte
+                  value: artikel
+                - label: Downloads
+                  value: downloads
+                - label: Apps
+                  value: apps
+                - label: Arbeitsspeicher
+                  value: arbeitsspeicher
+                - label: Audio/Video/Foto
+                  value: audio-video-foto
+                - label: Betriebssysteme
+                  value: betriebssysteme
+                - label: Gaming
+                  value: gaming
+                - label: Gehäuse
+                  value: gehaeuse
+                - label: Grafikkarten
+                  value: grafikkarten
+                - label: In eigener Sache
+                  value: in-eigener-sache
+                - label: Internet
+                  value: internet
+                - label: Kühlung
+                  value: kuehlung
+                - label: Mainboards
+                  value: mainboards
+                - label: Mäuse
+                  value: maeuse
+                - label: Mobilität
+                  value: mobilitaet
+                - label: Monitore
+                  value: monitore
+                - label: Netzpolitik
+                  value: netzpolitik
+                - label: Netzteile
+                  value: netzteile
+                - label: Notebooks
+                  value: notebooks
+                - label: PC-Systeme
+                  value: pc-systeme
+                - label: Prozessoren
+                  value: prozessoren
+                - label: Smart Home
+                  value: smart-home
+                - label: Smartphones
+                  value: smartphones
+                - label: Storage
+                  value: storage
+                - label: Tablets
+                  value: tablets
+                - label: Tastaturen
+                  value: tastaturen
+                - label: Wearables
+                  value: wearables
+                - label: Wirtschaft
+                  value: wirtschaft
+        arten:
+          name: Art
+          default: [news, test, bericht]
+          selector:
+            select:
+              multiple: true
+              mode: list
+              options:
+                - label: News
+                  value: news
+                - label: Tests
+                  value: test
+                - label: Berichte
+                  value: bericht
+                - label: Downloads
+                  value: download
+        stichwoerter:
+          name: Stichwörter (optional)
+          description: >-
+            Kommagetrennt, z. B. „Grafikkarte, Linux“. Der Beitrag muss mindestens eines davon in Titel
+            oder Zusammenfassung enthalten. Groß- und Kleinschreibung spielt keine Rolle. Leer = kein Filter.
+          default: ""
+          selector:
+            text: {}
+    tun:
+      name: Was soll passieren?
+      icon: mdi:play-outline
+      input:
+        aktionen:
+          name: Aktionen
+          selector:
+            action: {}
+
+triggers:
+  - trigger: event
+    event_type: computerbase_neuer_beitrag
+
+variables:
+  feeds_wahl: !input feeds
+  arten_wahl: !input arten
+  stichwoerter_wahl: !input stichwoerter
+  beitrag: "{{ trigger.event.data }}"
+  titel: "{{ trigger.event.data.titel }}"
+  link: "{{ trigger.event.data.link }}"
+  zusammenfassung: "{{ trigger.event.data.zusammenfassung }}"
+  feed_name: "{{ trigger.event.data.feed_name }}"
+  art: "{{ trigger.event.data.art }}"
+
+conditions:
+  - alias: Feed passt und wurde für diese Auswahl noch nicht gemeldet
+    condition: template
+    value_template: >-
+      {% set d = trigger.event.data %}
+      {{ (d.feeds | select('in', feeds_wahl) | list | count) > 0
+         and (d.frueher | default([]) | select('in', feeds_wahl) | list | count) == 0 }}
+  - alias: Art passt
+    condition: template
+    value_template: "{{ trigger.event.data.art in arten_wahl }}"
+  - alias: Stichwort passt
+    condition: template
+    value_template: >-
+      {% set woerter = stichwoerter_wahl.split(',') | map('trim') | reject('eq', '') | map('lower') | list %}
+      {% set text = (trigger.event.data.titel ~ ' ' ~ (trigger.event.data.zusammenfassung or '')) | lower %}
+      {{ woerter | count == 0 or (woerter | select('in', text) | list | count) > 0 }}
+
+actions: !input aktionen
+
+mode: queued
+max: 20

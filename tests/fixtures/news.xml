@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+	<title>ComputerBase</title>
+	<id>https://www.computerbase.de/rss/test.xml</id>
+	<updated>2026-12-14T09:00:00+01:00</updated>
+	<entry>
+		<title>Erste Test-News zu Grafikkarten</title>
+		<link rel="alternate" type="text/html" href="https://www.computerbase.de/news/grafikkarten/erste-test-news.1001/" />
+		<id>tag:computerbase.de,2026:artikel-1001</id>
+		<published>2026-12-14T07:30:00+01:00</published>
+		<updated>2026-12-14T07:30:00+01:00</updated>
+		<summary type="html"><![CDATA[<img src="https://pics.computerbase.de/1/2/3/1001/bild.jpg"><p>Ein kurzer Anriss &amp; mehr.</p>]]></summary>
+		<author><name>Test Autor</name></author>
+		<category term="Grafikkarten" scheme="https://www.computerbase.de/news/x/" />
+	</entry>
+	<entry>
+		<title>Zweite Test-News</title>
+		<link rel="alternate" type="text/html" href="https://www.computerbase.de/news/apps/zweite-test-news.1002/" />
+		<id>tag:computerbase.de,2026:artikel-1002</id>
+		<published>2026-12-14T06:10:00+01:00</published>
+		<updated>2026-12-14T06:10:00+01:00</updated>
+		<summary type="html"><![CDATA[<p>Ein kurzer Anriss &amp; mehr.</p>]]></summary>
+		<author><name>Test Autor</name></author>
+		<category term="Apps" scheme="https://www.computerbase.de/news/x/" />
+	</entry>
+</feed>
