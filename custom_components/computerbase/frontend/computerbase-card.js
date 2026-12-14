@@ -1,10 +1,12 @@
 /* ComputerBase-Karte für das Home-Assistant-Dashboard.
  * Zeigt die Beiträge eines oder mehrerer Feeds der Integration „ComputerBase“ wie die frühere Markdown-Karte:
  * eine gemeinsame, nach Zeit sortierte Liste mit Art (News, Test, Bericht, Download), „Uhrzeit – Schlagzeile“
- * und kurzem Anrisstext. Feeds lassen sich in der Karte ein- und ausblenden (früher zwei input_boolean),
- * darüber auf Wunsch der Regler für die Anzahl. Ohne Abhängigkeiten: eigenes Element mit Shadow DOM. */
+ * und kurzem Anrisstext. Schalter in der Karte blenden Arten ein und aus (News, Tests, Berichte, Downloads –
+ * unabhängig davon, aus welchem Feed ein Beitrag kommt; ComputerBase führt Tests auch im News-Feed) oder auf
+ * Wunsch ganze Feeds; darüber der Regler für die Anzahl. Ohne Abhängigkeiten: eigenes Element mit Shadow DOM. */
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
+const ARTEN = ["news", "test", "bericht", "download"];
 const AKZENT = "#e8580c";
 
 const TEXTE = {
@@ -12,6 +14,8 @@ const TEXTE = {
     titel: "ComputerBase", leer: "Keine Einträge geladen.", aus: "Keine Quelle aktiviert.", fehlt: "Entität nicht gefunden",
     anzahl: "Anzahl Beiträge", keine: "Bitte in der Karte einen Feed der Integration ComputerBase wählen.",
     arten: { news: "News", test: "Test", bericht: "Bericht", download: "Download" },
+    schalter: { news: "News", test: "Tests", bericht: "Berichte", download: "Downloads" }, aus_art: "Keine Art ausgewählt.",
+    f_schalter: "Schalter in der Karte", s_art: "Nach Art (News, Tests, Berichte, Downloads)", s_feed: "Nach Feed",
     f_entities: "Feeds", f_titel: "Überschrift", f_regler: "Regler für die Anzahl zeigen", f_anzahl_entitaet: "Regler-Entität",
     f_anzahl: "Anzahl (ohne Regler)", f_teaser: "Anrisstext zeigen", f_bilder: "Vorschaubilder zeigen",
     f_art: "Art zeigen (News, Test …)", f_zusammen: "Feeds in einer Liste zusammenführen (sonst Reiter)",
@@ -21,6 +25,8 @@ const TEXTE = {
     titel: "ComputerBase", leer: "No entries loaded.", aus: "No source enabled.", fehlt: "Entity not found",
     anzahl: "Number of posts", keine: "Please choose a feed of the ComputerBase integration in the card.",
     arten: { news: "News", test: "Test", bericht: "Report", download: "Download" },
+    schalter: { news: "News", test: "Tests", bericht: "Reports", download: "Downloads" }, aus_art: "No type selected.",
+    f_schalter: "Toggles in the card", s_art: "By type (news, tests, reports, downloads)", s_feed: "By feed",
     f_entities: "Feeds", f_titel: "Heading", f_regler: "Show slider for the number", f_anzahl_entitaet: "Slider entity",
     f_anzahl: "Number (without slider)", f_teaser: "Show teaser", f_bilder: "Show thumbnails",
     f_art: "Show type (news, test …)", f_zusammen: "Merge feeds into one list (otherwise tabs)",
@@ -87,6 +93,9 @@ class ComputerBaseCard extends HTMLElement {
         { name: "entities", required: true, selector: { entity: { multiple: true, filter: { integration: "computerbase", domain: "sensor" } } } },
         { name: "titel", selector: { text: {} } },
         { name: "zusammen", selector: { boolean: {} } },
+        { name: "schalter", selector: { select: { mode: "dropdown", options: [
+          { value: "art", label: TEXTE[de ? "de" : "en"].s_art }, { value: "feed", label: TEXTE[de ? "de" : "en"].s_feed },
+        ] } } },
         { type: "grid", name: "", schema: [
           { name: "regler", selector: { boolean: {} } },
           { name: "anzahl_entitaet", selector: { entity: { filter: { domain: ["number", "input_number"] } } } },
@@ -102,17 +111,19 @@ class ComputerBaseCard extends HTMLElement {
 
   static getStubConfig(hass) {
     const vorhanden = ["sensor.computerbase_news", "sensor.computerbase_artikel"].filter((e) => hass.states[e]);
-    return { entities: vorhanden.length ? vorhanden : ["sensor.computerbase_news"], zusammen: true, regler: true, anzahl_entitaet: "number.computerbase_count", teaser: true, art: true };
+    return { entities: vorhanden.length ? vorhanden : ["sensor.computerbase_news"], zusammen: true, schalter: "art", regler: true, anzahl_entitaet: "number.computerbase_count", teaser: true, art: true };
   }
 
   setConfig(config) {
     const roh = config.entities ?? (config.entity ? [config.entity] : []);
     if (!Array.isArray(roh)) throw new Error("entities muss eine Liste sein");
-    this._config = { zusammen: true, regler: true, anzahl_entitaet: "number.computerbase_count", anzahl: 10, teaser: true, art: true, bilder: false, ...config, entities: roh };
+    this._config = { zusammen: true, schalter: "art", regler: true, anzahl_entitaet: "number.computerbase_count", anzahl: 10, teaser: true, art: true, bilder: false, ...config, entities: roh };
     if (!this._aktiv || !roh.includes(this._aktiv)) this._aktiv = roh[0];
     this._schluessel = "computerbase-card:" + roh.join(",");
     const gespeichert = speicher.lesen(this._schluessel);
     this._an = new Set(Array.isArray(gespeichert) ? gespeichert.filter((e) => roh.includes(e)) : roh);
+    const arten = speicher.lesen(this._schluessel + "|art");
+    this._artAn = new Set(Array.isArray(arten) ? arten.filter((a) => ARTEN.includes(a)) : ARTEN);
     this._abdruck = null;
     this._bekannt = null;
     this._zeichne();
@@ -138,13 +149,24 @@ class ComputerBaseCard extends HTMLElement {
     return Number.isFinite(n) && n > 0 ? n : 10;
   }
 
-  _eintraege(entitaeten) {
+  _nachArt() { return Boolean(this._config?.zusammen) && this._config.schalter !== "feed"; }
+
+  // Arten, für die ein Schalter erscheint: News, Tests und Berichte immer, Downloads nur mit Downloads-Feed
+  _artenWahl() {
+    const feeds = this._config.entities.map((e) => this._hass?.states[e]?.attributes.feed);
+    const downloads = feeds.includes("downloads") || this._config.entities.some(
+      (e) => (this._hass?.states[e]?.attributes.entries || []).some((x) => x.art === "download"));
+    return ARTEN.filter((a) => a !== "download" || downloads);
+  }
+
+  _eintraege(entitaeten, artPasst = () => true) {
     const gesehen = new Set();
     const alle = [];
     for (const id of entitaeten) {
       for (const e of this._hass?.states[id]?.attributes.entries || []) {
         if (!e.link || gesehen.has(e.link)) continue; // derselbe Beitrag in News und Themen-Feed nur einmal
         gesehen.add(e.link);
+        if (!artPasst(e.art || "news")) continue;
         const zeit = new Date(e.published);
         if (!Number.isNaN(zeit.getTime())) alle.push({ ...e, zeit });
       }
@@ -157,10 +179,14 @@ class ComputerBaseCard extends HTMLElement {
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
       this.shadowRoot.addEventListener("click", (e) => {
-        const knopf = e.target.closest("button[data-entity]");
+        const knopf = e.target.closest("button[data-entity], button[data-art]");
         if (!knopf) return;
         const id = knopf.dataset.entity;
-        if (this._config.zusammen) {
+        if (knopf.dataset.art) {
+          const a = knopf.dataset.art;
+          if (this._artAn.has(a)) this._artAn.delete(a); else this._artAn.add(a);
+          speicher.schreiben(this._schluessel + "|art", [...this._artAn]);
+        } else if (this._config.zusammen) {
           if (this._an.has(id)) this._an.delete(id); else this._an.add(id);
           speicher.schreiben(this._schluessel, [...this._an]);
         } else {
@@ -172,7 +198,18 @@ class ComputerBaseCard extends HTMLElement {
       this.shadowRoot.addEventListener("input", (e) => {
         if (e.target.matches("input[type=range]")) this.shadowRoot.querySelector("output").textContent = e.target.value;
       });
-      this.shadowRoot.addEventListener("pointerdown", (e) => { if (e.target.matches("input[type=range]")) this._ziehen = true; });
+      this.shadowRoot.addEventListener("pointerdown", (e) => {
+        if (!e.target.matches("input[type=range]")) return;
+        this._ziehen = true;
+        // Loslassen ohne Wertänderung löst kein „change“ aus: dann hier freigeben, nach einem möglichen „change“.
+        const los = () => setTimeout(() => {
+          if (!this._ziehen) return;
+          this._ziehen = false;
+          if (this._verpasst) this._zeichne();
+        });
+        window.addEventListener("pointerup", los, { once: true });
+        window.addEventListener("pointercancel", los, { once: true });
+      });
       this.shadowRoot.addEventListener("change", (e) => {
         if (!e.target.matches("input[type=range]")) return;
         this._ziehen = false;
@@ -183,7 +220,8 @@ class ComputerBaseCard extends HTMLElement {
     }
     const hass = this._hass;
     const cfg = this._config;
-    if (this._ziehen) return; // nicht unter dem Finger neu zeichnen
+    if (this._ziehen) { this._verpasst = true; return; } // nicht unter dem Finger neu zeichnen
+    this._verpasst = false;
 
     let regler = "";
     const rz = cfg.regler && cfg.anzahl_entitaet ? hass?.states[cfg.anzahl_entitaet] : null;
@@ -193,19 +231,26 @@ class ComputerBaseCard extends HTMLElement {
         <input id="anzahl" type="range" min="${min}" max="${max}" step="${schritt}" value="${maskiere(parseInt(rz.state, 10) || 10)}">
         <output for="anzahl">${maskiere(parseInt(rz.state, 10) || "")}</output></div>`;
     }
+    const nachArt = this._nachArt();
     const gedrueckt = (e) => (cfg.zusammen ? this._an.has(e) : e === this._aktiv);
-    const reiter = cfg.entities.length > 1
-      ? `<div class="reiter" role="group">${cfg.entities.map((e) => `<button type="button" data-entity="${maskiere(e)}" aria-pressed="${gedrueckt(e)}">${maskiere(hass?.states[e]?.attributes.feed_name || e)}</button>`).join("")}</div>`
-      : "";
+    let reiter = "";
+    if (nachArt && cfg.entities.length) {
+      const wahl = this._artenWahl(), namen = text(hass, "schalter");
+      reiter = `<div class="reiter" role="group">${wahl.map((a) => `<button type="button" data-art="${a}" aria-pressed="${this._artAn.has(a)}">${maskiere(namen[a])}</button>`).join("")}</div>`;
+    } else if (cfg.entities.length > 1) {
+      reiter = `<div class="reiter" role="group">${cfg.entities.map((e) => `<button type="button" data-entity="${maskiere(e)}" aria-pressed="${gedrueckt(e)}">${maskiere(hass?.states[e]?.attributes.feed_name || e)}</button>`).join("")}</div>`;
+    }
 
-    const quellen = cfg.zusammen ? cfg.entities.filter((e) => this._an.has(e)) : [this._aktiv].filter(Boolean);
+    const quellen = nachArt ? cfg.entities : cfg.zusammen ? cfg.entities.filter((e) => this._an.has(e)) : [this._aktiv].filter(Boolean);
+    const artenAn = nachArt ? this._artenWahl().filter((a) => this._artAn.has(a)) : null;
     const fehlend = quellen.find((e) => hass && !hass.states[e]);
     let inhalt = "";
     if (!cfg.entities.length) inhalt = `<div class="hinweis">${text(hass, "keine")}</div>`;
     else if (!quellen.length) inhalt = `<div class="hinweis">${text(hass, "aus")}</div>`;
+    else if (artenAn && !artenAn.length) inhalt = `<div class="hinweis">${text(hass, "aus_art")}</div>`;
     else if (fehlend) inhalt = `<div class="hinweis">${text(hass, "fehlt")}: ${maskiere(fehlend)}</div>`;
     else if (hass) {
-      const eintraege = this._eintraege(quellen);
+      const eintraege = this._eintraege(quellen, artenAn ? (a) => artenAn.includes(a) : undefined);
       const vorher = this._bekannt;
       this._bekannt = new Set(eintraege.map((e) => e.link));
       const arten = text(hass, "arten");

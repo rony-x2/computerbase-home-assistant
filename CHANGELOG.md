@@ -4,6 +4,24 @@ Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.0] – 2026-12-14
+
+### Hinzugefügt
+- Karte: Die Schalter blenden jetzt Arten ein und aus – News, Tests, Berichte und (mit Downloads-Feed) Downloads –,
+  unabhängig davon, aus welchem Feed ein Beitrag kommt. ComputerBase führt neue Tests auch im News-Feed; unter
+  „News“ stehen damit nur Meldungen. Neue Option `schalter` (`art`, Standard, oder `feed` für die bisherigen
+  Feed-Schalter), auch im Editor.
+
+### Behoben
+- Karte: Wer den Regler antippte, ohne den Wert zu ändern, sperrte das Neuzeichnen. Danach reagierten die
+  Feed-Schalter nicht mehr und neue Beiträge erschienen erst nach dem Neuladen der Seite.
+
+### Geändert
+- Projektseite: Die Vorführung zeigt einen Abzug der aktuellen Feeds „News“, „Tests & Berichte“ und „Downloads“
+  mit bis zu zehn Beiträgen je Art statt ausgedachter Beispiele; neu holen mit `werkzeuge/vorfuehrung_holen.py`.
+- Beschreibung der Feeds richtiggestellt: Der News-Feed enthält alle Meldungen und zusätzlich neue Tests und
+  Berichte (bisher hieß es „mit Notizen und Kommentaren“).
+
 ## [1.0.0] – 2026-12-14
 
 Aus dem YAML-Paket wird eine eigene Integration, installierbar über den Marketplace.
@@ -28,4 +46,5 @@ Aus dem YAML-Paket wird eine eigene Integration, installierbar über den Marketp
 - Automations-Vorlagen für Benachrichtigung (mit Bild) und eigene Aktionen.
 - Tests, Prüfung mit hassfest und HACS-Action, `hacs.json`, Markenbilder, Projektseite.
 
+[1.1.0]: https://github.com/rony-x2/computerbase-home-assistant/releases/tag/1.1.0
 [1.0.0]: https://github.com/rony-x2/computerbase-home-assistant/releases/tag/1.0.0

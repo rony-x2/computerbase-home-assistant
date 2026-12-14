@@ -1,4 +1,4 @@
-"""Inhalte für die Projektseite: Anwendungsbeispiele, Feeds, Vorführungsdaten."""
+"""Inhalte für die Projektseite: Anwendungsbeispiele und Feeds (Vorführung: vorfuehrung.json)."""
 
 # (Ikone, Titel, Beschreibung, YAML)
 BEISPIELE = [
@@ -85,79 +85,4 @@ FEEDS = [
     ("26 Themen, etwa Grafikkarten", "/news/grafikkarten/index.atom"),
     ("… Smart Home", "/news/smart-home/index.atom"),
     ("… Netzpolitik", "/news/netzpolitik/index.atom"),
-]
-
-# Beispieldaten für die Vorführung – ausgedacht, keine echten Beiträge.
-# (Minuten zurück, Art, Feed, Titel, Anrisstext)
-VORFUEHRUNG = [
-    (
-        9,
-        "news",
-        "news",
-        "Neuer Mini-PC mit leisem Lüfter vorgestellt",
-        "Das kompakte Gehäuse fasst bis zu zwei SSDs und kommt ohne externes Netzteil aus.",
-    ),
-    (
-        34,
-        "test",
-        "artikel",
-        "Beispiel-Tastatur im Test: leise, flach und mit Funk",
-        "Wie schlägt sich das flache Layout im Alltag? Der Test klärt Tippgefühl, Akkulaufzeit und Software.",
-    ),
-    (
-        52,
-        "news",
-        "news",
-        "Treiber-Update bringt mehr Leistung in älteren Spielen",
-        "Vor allem Titel mit älteren Grafikschnittstellen profitieren, im Mittel um einige Prozent.",
-    ),
-    (
-        95,
-        "news",
-        "news",
-        "Browser erhält neue Funktionen für geteilte Fenster",
-        "Zwei Seiten lassen sich künftig nebeneinander in einem Fenster anzeigen und gemeinsam verschieben.",
-    ),
-    (
-        140,
-        "bericht",
-        "artikel",
-        "Hintergrund: Warum Speicher gerade teurer wird",
-        "Ein Blick auf Fertigung, Nachfrage und Lagerbestände erklärt die aktuellen Preise.",
-    ),
-    (
-        188,
-        "news",
-        "news",
-        "Smartphone-Hersteller verlängert Update-Zusage",
-        "Neue Modelle sollen künftig sieben Jahre lang Sicherheitsupdates erhalten.",
-    ),
-    (
-        240,
-        "news",
-        "news",
-        "Netzbetreiber baut Glasfaser in weiteren Städten aus",
-        "In den kommenden Monaten sollen zusätzliche Haushalte einen Anschluss bekommen können.",
-    ),
-    (
-        300,
-        "test",
-        "artikel",
-        "Zwei Beispiel-Monitore im Vergleichstest",
-        "OLED gegen IPS: Bildqualität, Helligkeit und Stromverbrauch im direkten Vergleich.",
-    ),
-    (
-        380,
-        "news",
-        "news",
-        "Open-Source-Projekt veröffentlicht große neue Version",
-        "Die Entwickler haben die Oberfläche überarbeitet und viele Fehler behoben.",
-    ),
-    (
-        470,
-        "news",
-        "news",
-        "Konsole erhält Systemupdate mit neuen Funktionen",
-        "Das Update verbessert die Bibliothek und bringt neue Einstellungen für Bildschirmzeiten.",
-    ),
 ]

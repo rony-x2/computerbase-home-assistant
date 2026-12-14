@@ -1,0 +1,289 @@
+{
+ "abgerufen": "2026-12-14T13:18+01:00",
+ "news": [
+  {
+   "titel": "Teurer HBM4E-Speicher: Samsung startet Massenproduktion drei Monate früher",
+   "link": "https://www.computerbase.de/news/arbeitsspeicher/teurer-hbm4e-speicher-samsung-startet-massenproduktion-drei-monate-frueher.100805/",
+   "text": "Schon im ersten Quartal des neuen Jahres will Samsung die Serienproduktion von HBM4E hochfahren. Das verspricht noch höhere Einnahmen, berichtet die Seoul Economic Daily …",
+   "art": "news",
+   "zeit": "2026-12-14T13:11:00+01:00"
+  },
+  {
+   "titel": "Magenta AI Assistant: Telekom integriert KI-Dolmetscher direkt ins Netz",
+   "link": "https://www.computerbase.de/news/apps/magenta-ai-assistant-telekom-integriert-ki-dolmetscher-direkt-ins-netz.100806/",
+   "text": "Die Telekom führt morgen mit dem Magenta AI Assistant einen Echtzeit-Assistenten ein, der bei Mobilfunkgesprächen mit Live-Übersetzungen, Zusammenfassungen und Antworten …",
+   "art": "news",
+   "zeit": "2026-12-14T11:33:00+01:00"
+  },
+  {
+   "titel": "Grafikkarten-Treiber im Test: So viel schneller ist die Radeon RX 9070 XT geworden",
+   "link": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-xt-fine-wine-treiber-test.100542/",
+   "text": "Die Radeon RX 9070 XT ist die beliebteste Grafikkarte auf ComputerBase. Keine Grafikkarte wird aktuell so oft gekauft von den Lesern beziehungsweise ist in so vielen …",
+   "art": "test",
+   "zeit": "2026-12-14T11:00:00+01:00"
+  },
+  {
+   "titel": "RetroFold für das iPhone Duo: Kostenloser PS1-Emulator kommt ohne BIOS-Datei aus",
+   "link": "https://www.computerbase.de/news/gaming/retrofold-fuer-das-iphone-duo-kostenloser-ps1-emulator-kommt-ohne-bios-datei-aus.100803/",
+   "text": "Mit RetroFold veröffentlicht Benjamin Novicki einen kostenlosen und werbefreien PS1-Emulator für das iPhone Duo. Im Tischmodus zeigt die obere Displayhälfte das Spiel …",
+   "art": "news",
+   "zeit": "2026-12-14T10:02:00+01:00"
+  },
+  {
+   "titel": "Anthropic-Umfrage: KI-Nutzer fürchten Ab­hän­gigkeit und berufliche Folgen",
+   "link": "https://www.computerbase.de/news/apps/anthropic-umfrage-ki-nutzer-fuerchten-abhaengigkeit-und-berufliche-folgen.100800/",
+   "text": "Anthropic hat fast eine halbe Million Claude-Nutzer aus 180 Ländern zu ihren Erwartungen an künstliche Intelligenz befragt. Der Wunsch nach mehr Sicherheit steht an …",
+   "art": "news",
+   "zeit": "2026-12-14T08:51:00+01:00"
+  },
+  {
+   "titel": "Apple Watch: Series 13, Ultra 5 und SE erhalten wohl neue Designs",
+   "link": "https://www.computerbase.de/news/wearables/apple-watch-series-13-ultra-5-und-se-erhalten-wohl-neue-designs.100798/",
+   "text": "Schon im kommenden Jahr könnte Apple mit der Watch Series 13, Ultra 5 und neuen SE-Modellen die Designsprache der eigenen Smartwatches großflächig überarbeiten. Für die …",
+   "art": "news",
+   "zeit": "2026-12-14T07:30:00+01:00"
+  },
+  {
+   "titel": "Nvidia schloss es aus: Modder vereint Reflex 2 und Frame Generation in Cyberpunk 2077",
+   "link": "https://www.computerbase.de/news/gaming/cyberpunk-2077-modder-vereint-reflex-2-und-dlss-frame-generation.100797/",
+   "text": "Fast zwei Jahre hat es gedauert, bis Nvidia Reflex 2 mit The Finals in einem ersten Spiel veröffentlicht hat. Weniger als 24 Stunden später hat ein Modder die Technologie …",
+   "art": "news",
+   "zeit": "2026-12-14T06:00:00+01:00"
+  },
+  {
+   "titel": "GTA 6 unter Windows: Spieler will Kampagne auf Mit­telklasse-PC beendet haben",
+   "link": "https://www.computerbase.de/news/gaming/gta-6-unter-windows-spieler-will-kampagne-auf-mittelklasse-pc-beendet-haben.100799/",
+   "text": "Rockstar Games hat GTA 6 bislang nicht für den PC angekündigt, doch ein Spieler will die gesamte Kampagne bereits unter Windows abgeschlossen haben. Auf seinem …",
+   "art": "news",
+   "zeit": "2026-12-13T23:37:00+01:00"
+  },
+  {
+   "titel": "Bloom-Ableger: Windows 11 erhält einen Schwung neuer Wallpaper",
+   "link": "https://www.computerbase.de/news/betriebssysteme/bloom-ableger-windows-11-erhaelt-einen-schwung-neuer-wallpaper.100795/",
+   "text": "Schon bei der Ignite-Konferenz zeigte Microsoft die neuen Motive für die Windows-11-Wallpaper, nun sind die Bloom-Ableger offiziell über den Microsoft Store abrufbar …",
+   "art": "news",
+   "zeit": "2026-12-13T19:51:00+01:00"
+  },
+  {
+   "titel": "Starke Single-Core-Leistung: Intel Core Ultra 9 4970K BFC erstmals im Geekbench",
+   "link": "https://www.computerbase.de/news/prozessoren/starke-single-core-leistung-intel-core-ultra-9-4970k-bfc-erstmals-im-geekbench.100796/",
+   "text": "Erstmals zeigt sich der Intel Core Ultra 9 4970K BFC namentlich im Geekbench-Browser. Die kommende Desktop-CPU für den neuen Sockel LGA1954 erreicht eine hohen …",
+   "art": "news",
+   "zeit": "2026-12-13T16:58:00+01:00"
+  },
+  {
+   "titel": "Free Game Claimer: Tool sammelt Gratis-Spiele bei Steam und Epic automatisch ein",
+   "link": "https://www.computerbase.de/news/gaming/free-game-claimer-browser-erweiterung-sammelt-gratis-spiele-ein.100793/",
+   "text": "Jeden Donnerstag lockt der Epic Games Store mit neuen Gratis-Spielen, doch nicht jeder denkt daran, sie auch einzusammeln. Die quelloffene Browser-Erweiterung Free Game …",
+   "art": "news",
+   "zeit": "2026-12-13T15:31:00+01:00"
+  },
+  {
+   "titel": "Anvil Native 1800 HE im Test: 548 Euro teure Tastatur lässt Gefühle kochen",
+   "link": "https://www.computerbase.de/artikel/tastaturen/anvil-native-1800-he-review.100313/",
+   "text": "399 Euro für eine Tastatur. Startpreis! Mit Extras kostet Anvils Native 1800 HE sogar 548 Euro. Abgehoben, überteuert, überflüssig, man hört den Aufschrei bis hier. Aber …",
+   "art": "test",
+   "zeit": "2026-12-13T13:00:00+01:00"
+  },
+  {
+   "titel": "GPU-Preis-Leistungs-Verhältnis: Die besten Gaming-Grafik­kar­ten in FPS pro Euro (Dezember)",
+   "link": "https://www.computerbase.de/artikel/grafikkarten/grafikkarten-preis-leistungs-verhaeltnis.87048/",
+   "text": "Der Kauf einer Grafikkarte will wohlüberlegt sein. Neben der Leistung spielen auch andere Faktoren eine Rolle: Lautstärke, Stromverbrauch oder (proprietäre) Features wie …",
+   "art": "bericht",
+   "zeit": "2026-12-11T12:31:00+01:00"
+  },
+  {
+   "titel": "Gears of War: E-Day: Die Grafikreferenz wird mit DLSS Ray Reconstruction noch schöner",
+   "link": "https://www.computerbase.de/artikel/gaming/gears-of-war-e-day-dlss-4-5-ray-reconstruction-test.100717/",
+   "text": "Die aktuelle PC-Grafikreferenz Gears of War: E-Day hat mittels eines Updates DLSS Ray Reconstruction erhalten. Wir schauen uns die GeForce-RTX-exklusive Technologie an …",
+   "art": "test",
+   "zeit": "2026-12-11T11:00:00+01:00"
+  },
+  {
+   "titel": "Nikolaus-Rätsel 2026: Wir haben einen Sack voll Hardware für euch! (Update 8)",
+   "link": "https://www.computerbase.de/artikel/in-eigener-sache/nikolaus-raetsel-2026.100252/",
+   "text": "Hardware ist sackteuer und die KI versaut den Rätselspaß? Das lässt sich der Nikolaus nicht bieten und liefert auch in diesem Jahr ab! Für die Community, für die …",
+   "art": "bericht",
+   "zeit": "2026-12-06T06:00:00+01:00"
+  }
+ ],
+ "artikel": [
+  {
+   "titel": "Grafikkarten-Treiber im Test: So viel schneller ist die Radeon RX 9070 XT geworden",
+   "link": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-xt-fine-wine-treiber-test.100542/",
+   "text": "Die Radeon RX 9070 XT ist die beliebteste Grafikkarte auf ComputerBase. Keine Grafikkarte wird aktuell so oft gekauft von den Lesern beziehungsweise ist in so vielen …",
+   "art": "test",
+   "zeit": "2026-12-14T11:00:00+01:00"
+  },
+  {
+   "titel": "Anvil Native 1800 HE im Test: 548 Euro teure Tastatur lässt Gefühle kochen",
+   "link": "https://www.computerbase.de/artikel/tastaturen/anvil-native-1800-he-review.100313/",
+   "text": "399 Euro für eine Tastatur. Startpreis! Mit Extras kostet Anvils Native 1800 HE sogar 548 Euro. Abgehoben, überteuert, überflüssig, man hört den Aufschrei bis hier. Aber …",
+   "art": "test",
+   "zeit": "2026-12-13T13:00:00+01:00"
+  },
+  {
+   "titel": "GPU-Preis-Leistungs-Verhältnis: Die besten Gaming-Grafik­kar­ten in FPS pro Euro (Dezember)",
+   "link": "https://www.computerbase.de/artikel/grafikkarten/grafikkarten-preis-leistungs-verhaeltnis.87048/",
+   "text": "Der Kauf einer Grafikkarte will wohlüberlegt sein. Neben der Leistung spielen auch andere Faktoren eine Rolle: Lautstärke, Stromverbrauch oder (proprietäre) Features wie …",
+   "art": "bericht",
+   "zeit": "2026-12-11T12:31:00+01:00"
+  },
+  {
+   "titel": "Gears of War: E-Day: Die Grafikreferenz wird mit DLSS Ray Reconstruction noch schöner",
+   "link": "https://www.computerbase.de/artikel/gaming/gears-of-war-e-day-dlss-4-5-ray-reconstruction-test.100717/",
+   "text": "Die aktuelle PC-Grafikreferenz Gears of War: E-Day hat mittels eines Updates DLSS Ray Reconstruction erhalten. Wir schauen uns die GeForce-RTX-exklusive Technologie an …",
+   "art": "test",
+   "zeit": "2026-12-11T11:00:00+01:00"
+  },
+  {
+   "titel": "Smartphone-Topmodelle aus China im Test: Was leisten Oppo, Vivo und Xiaomi für 1.500 Euro?",
+   "link": "https://www.computerbase.de/artikel/smartphones/oppo-find-x10-pro-max-vivo-x500-pro-max-xiaomi-18-pro-max-test-vergleich.100594/",
+   "text": "Oppo Find X10 Pro Max, Vivo X500 Pro Max und Xiaomi 18 Pro Max buhlen in der Android-Oberklasse um die Gunst der Käufer und wollen vor allem mit aufwendigen …",
+   "art": "test",
+   "zeit": "2026-12-09T09:00:00+01:00"
+  },
+  {
+   "titel": "NL-LC1-36 im Test: Der Star der AiO von Noctua sind mal wieder die Lüfter",
+   "link": "https://www.computerbase.de/artikel/kuehlung/noctua-nl-lc1-36-test.97917/",
+   "text": "Es gibt Tests, die brauchen ewig. Sie haben den Start verpasst und werden dann immer wieder anderen Tests untergeordnet, weil die noch pünktlich sein können. Der Test der …",
+   "art": "test",
+   "zeit": "2026-12-07T10:00:00+01:00"
+  },
+  {
+   "titel": "Nikolaus-Rätsel 2026: Wir haben einen Sack voll Hardware für euch! (Update 8)",
+   "link": "https://www.computerbase.de/artikel/in-eigener-sache/nikolaus-raetsel-2026.100252/",
+   "text": "Hardware ist sackteuer und die KI versaut den Rätselspaß? Das lässt sich der Nikolaus nicht bieten und liefert auch in diesem Jahr ab! Für die Community, für die …",
+   "art": "bericht",
+   "zeit": "2026-12-06T06:00:00+01:00"
+  },
+  {
+   "titel": "Cronos: Lazarus im Test: Benchmarks zum DLC eines der schönsten Spiele aus 2025",
+   "link": "https://www.computerbase.de/artikel/gaming/cronos-lazarus-benchmark-test.100627/",
+   "text": "Cronos: The New Dawn war 2025 eines der Grafik-Highlights auf dem PC. Trotz moderater Entwickler-Ressourcen sah das Spiel sehr gut aus. Nun ist mit Lazarus ein Story-DLC …",
+   "art": "test",
+   "zeit": "2026-12-04T12:00:00+01:00"
+  },
+  {
+   "titel": "Biwin Mini SSD CL100 1 TB im Test: Diese SSD ist kleiner als ein 5-Cent-Stück",
+   "link": "https://www.computerbase.de/artikel/storage/biwin-mini-ssd-cl100-1-tb-test.100162/",
+   "text": "Wir testen die wohl kleinste SSD der Welt in Form von Biwins Mini SSD CL100, die an eine Speicherkarte erinnert und kleiner als eine 5-Cent-Münze ist. Dennoch wird hier …",
+   "art": "test",
+   "zeit": "2026-12-03T09:00:00+01:00"
+  },
+  {
+   "titel": "Rayman Legends Retold im Test: Tolle Grafik kommt mit 60-FPS-Limit",
+   "link": "https://www.computerbase.de/artikel/gaming/rayman-legends-retold-benchmark-test.100557/",
+   "text": "Wir haben uns die PC-Version von Rayman Legends Retold genauer angesehen und auf GeForce, Radeon und Arc getestet. Die Grafik überzeugt, doch mehrere für Ubisoft doch …",
+   "art": "test",
+   "zeit": "2026-12-02T12:00:00+01:00"
+  },
+  {
+   "titel": "Linux vs. Windows 11 im Test: Gaming-Benchmarks mit Radeon RX & GeForce RTX & Intel Arc",
+   "link": "https://www.computerbase.de/artikel/grafikkarten/linux-windows-11-gaming-benchmarks-2026-q4.100283/",
+   "text": "Wie steht es um die Gaming-Performance von Linux (CachyOS) Ende 2026? Wir haben ein weiteres Mal den Test auf AMD Radeon RX, Nvidia GeForce RTX und erstmals Intel Arc …",
+   "art": "test",
+   "zeit": "2026-12-01T12:00:00+01:00"
+  },
+  {
+   "titel": "Dawn of War IV im Test: Seltene Echtzeitstrategie trifft seltene Unity-Engine",
+   "link": "https://www.computerbase.de/artikel/gaming/dawn-of-war-iv-benchmark-test.100491/",
+   "text": "Mit Dawn of War IV gibt es endlich wieder gute Echtzeitstrategie für den PC. Wir werfen einen Blick auf die Technik, die mit einigen Eigenheiten daher kommt. Das fängt …",
+   "art": "test",
+   "zeit": "2026-11-30T17:00:00+01:00"
+  },
+  {
+   "titel": "Analysten vs. Hersteller: Das große Rätselraten um die Speicherpreise der Zukunft",
+   "link": "https://www.computerbase.de/artikel/arbeitsspeicher/analysten-hersteller-raetselraten-speicherpreise.100586/",
+   "text": "Kaum ein Tag verging zuletzt, an dem Analysten nicht fallende Preise vor allem bei Arbeitsspeicher versprachen. Doch viele Hersteller und große OEMs widersprechen …",
+   "art": "bericht",
+   "zeit": "2026-11-30T15:00:00+01:00"
+  },
+  {
+   "titel": "Aktuelle Benchmarks: RX 9070 XT vs. RTX 5070 Ti mit neuen Treibern und Spielen",
+   "link": "https://www.computerbase.de/artikel/grafikkarten/radeon-rx-9070-xt-geforce-rtx-5070-ti-benchmark-2026.100412/",
+   "text": "Die Radeon RX 9070 XT ist die beliebteste Grafikkarte auf ComputerBase. Die GeForce RTX 5070 Ti ist Nvidias Konkurrenzmodell. Wir haben uns beide Grafikkarten in neuen …",
+   "art": "bericht",
+   "zeit": "2026-11-27T08:00:00+01:00"
+  },
+  {
+   "titel": "Chips von morgen: Das hat TSMC in München über die Zukunft gesagt",
+   "link": "https://www.computerbase.de/artikel/wirtschaft/fuer-chips-tsmc-muenchen-leistung-stromhunger-ki-designs.100490/",
+   "text": "TSMC hat in München über die Zukunft der Chipentwicklung und –fertigung gesprochen. Auch wie Europa mit KI-Unterstützung in Zukunft aufholen kann, war auf der Open …",
+   "art": "bericht",
+   "zeit": "2026-11-25T18:00:00+01:00"
+  }
+ ],
+ "downloads": [
+  {
+   "titel": "AIMP 6.00 Build 3102 RC 2",
+   "link": "https://www.computerbase.de/downloads/audio-und-video/aimp/",
+   "text": "AIMP ist ein ressourcenschonender und anpassbarer Audio-Player, welcher darüber hinaus noch einige zusätzliche Tools, Features und Addon-Support mit sich bringt. So wird …",
+   "art": "download",
+   "zeit": "2026-12-14T10:50:00+01:00"
+  },
+  {
+   "titel": "XnView MP 1.12.4",
+   "link": "https://www.computerbase.de/downloads/foto-und-grafik/xnview-mp/",
+   "text": "XnView MP ist der erweiterte Nachfolger von XnView Classic. Ein effektiver Multimediabetrachter, Browser und Konvertierer. Kompatibel mit über 500 Bildformaten beim …",
+   "art": "download",
+   "zeit": "2026-12-14T10:49:00+01:00"
+  },
+  {
+   "titel": "Bandizip 8.01 Beta 9",
+   "link": "https://www.computerbase.de/downloads/office/packprogramme/bandizip/",
+   "text": "Bandizip ist ein vielseitiges Packprogramm zum Komprimieren von Dateien und zum Entpacken zahlreicher gängiger Archivformate wie RAR, ACE, ALZ, APK, ARJ, BH, BZ, BZ2 …",
+   "art": "download",
+   "zeit": "2026-12-14T10:49:00+01:00"
+  },
+  {
+   "titel": "Nvidia App 11.0.9.603",
+   "link": "https://www.computerbase.de/downloads/systemtools/grafikkarten/nvidia-app/",
+   "text": "Mit der Nvidia App – dem offiziellen Nachfolger von Nvidia GeForce Experience – sollen automatisch optimale Ergebnisse erzielt werden, wenn Spiele auf GeForce-GPUs …",
+   "art": "download",
+   "zeit": "2026-12-14T10:47:00+01:00"
+  },
+  {
+   "titel": "RAR 7.30 (Linux)",
+   "link": "https://www.computerbase.de/downloads/office/packprogramme/rar/",
+   "text": "RAR (Datenformat) ist ein Algorithmus und Dateiformat zur Datenkompression, um den Speicherbedarf von Dateien für die Archivierung und Übertragung zu verringern. RAR hat …",
+   "art": "download",
+   "zeit": "2026-12-14T10:45:00+01:00"
+  },
+  {
+   "titel": "WinRAR 7.30",
+   "link": "https://www.computerbase.de/downloads/office/packprogramme/winrar/",
+   "text": "WinRAR ist ein sehr gutes Packprogramm, bekannt geworden durch das effiziente RAR-Format. Allerdings werden, wie bei allen anderen Packprogramme auch, viele verschiedene …",
+   "art": "download",
+   "zeit": "2026-12-14T10:44:00+01:00"
+  },
+  {
+   "titel": "LibreOffice 27.2.0 Beta 1",
+   "link": "https://www.computerbase.de/downloads/office/libreoffice/",
+   "text": "LibreOffice ist eine freie Office-Suite, die auf OpenOffice basiert. Es ist das Ergebnis einer unabhängigen Weiterentwicklung und dem indirekten Vorgänger mittlerweile …",
+   "art": "download",
+   "zeit": "2026-12-14T06:48:00+01:00"
+  },
+  {
+   "titel": "Rocket.Chat Desktop 4.20.0",
+   "link": "https://www.computerbase.de/downloads/kommunikation/rocket.chat/",
+   "text": "Rocket.Chat ist eine flexible Open-Source-Kommunikationsplattform für Firmen und Privatpersonen. Für Letztere ist der Gebrauch in der „Community“-Version zudem …",
+   "art": "download",
+   "zeit": "2026-12-14T06:28:00+01:00"
+  },
+  {
+   "titel": "Geekbench 7.1.1",
+   "link": "https://www.computerbase.de/downloads/benchmarks/geekbench/",
+   "text": "Geekbench ist ein simples Benchmark-Tool zum Ermitteln der Leistungsfähigkeit von CPUs und GPUs. Die Oberfläche und Bedienung sind selbsterklärend, innerhalb von wenigen …",
+   "art": "download",
+   "zeit": "2026-12-14T06:14:00+01:00"
+  },
+  {
+   "titel": "SmartFTP 10.0 Build 3338",
+   "link": "https://www.computerbase.de/downloads/office/dateitransfer/smartftp/",
+   "text": "Dieser FTP-Client zeichnet sich durch seine einfache Handhabung sowie integriertem FXP-Support aus. Des Weiteren ist die Integration in Windows durch Drag & Drop …",
+   "art": "download",
+   "zeit": "2026-12-13T19:26:00+01:00"
+  }
+ ]
+}

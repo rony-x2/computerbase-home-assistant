@@ -5,8 +5,8 @@ bauen.py – baut die Projektseite „ComputerBase für Home Assistant“ nach s
   python3 seite/bauen.py                Seite, Zeichen und Vorschaubild schreiben
   python3 seite/bauen.py --ohne-bilder  nur die Seite
 
-Die Vorführung zeigt die echte Karte aus custom_components/computerbase/frontend mit ausgedachten
-Beispielbeiträgen (beispiele.py), keine Inhalte von computerbase.de.
+Die Vorführung zeigt die echte Karte aus custom_components/computerbase/frontend mit einem Abzug der Feeds
+„News“ und „Tests & Berichte“ (seite/vorfuehrung.json, neu holen mit werkzeuge/vorfuehrung_holen.py).
 """
 
 import asyncio
@@ -19,7 +19,7 @@ import re
 import shutil
 import sys
 
-from beispiele import BEISPIELE, FEEDS, VORFUEHRUNG
+from beispiele import BEISPIELE, FEEDS
 
 HIER = Path(__file__).resolve().parent
 WURZEL = HIER.parent
@@ -27,7 +27,7 @@ ZIEL = HIER / "dist"
 SEITE = "https://poc.deutschkaemer.info/computerbase-home-assistant/"
 GITHUB = "https://github.com/rony-x2/computerbase-home-assistant"
 KARTE = WURZEL / "custom_components" / "computerbase" / "frontend" / "computerbase-card.js"
-V_CSS, V_JS = 1, 1
+V_CSS, V_JS = 1, 4
 BESCHREIBUNG = (
     "News, Tests, Berichte und Downloads von ComputerBase in Home Assistant: eine gemeinsame Liste im Dashboard, "
     "29 Feeds bis hin zu einzelnen Themen und Ereignisse für Automationen."
@@ -40,6 +40,17 @@ BEFEHL_ZEILEN = (
     "  ha core restart"
 )
 BEFEHL = re.sub(r"\s*\\\n\s*", " ", BEFEHL_ZEILEN)
+
+VORFUEHRUNG = json.loads((HIER / "vorfuehrung.json").read_text(encoding="utf-8"))
+
+
+def stand() -> str:
+    """Abrufzeit des Abzugs, z. B. „14.12.2026, 13:10 Uhr“."""
+    from datetime import datetime
+
+    t = datetime.fromisoformat(VORFUEHRUNG["abgerufen"])
+    return f"{t:%d.%m.%Y, %H:%M} Uhr"
+
 
 FARBE, LINIE = "#e8580c", "#ffffff"
 GLYPHE = (
@@ -265,10 +276,8 @@ def main() -> None:
         "V_KARTE": hashlib.sha256(KARTE.read_bytes()).hexdigest()[:10],
         "FEEDS": feeds_html(),
         "BEISPIELE": beispiele_html(),
-        "DEMO_DATEN": json.dumps(
-            [{"vor": v, "art": art, "feed": f, "titel": t, "text": a} for v, art, f, t, a in VORFUEHRUNG],
-            ensure_ascii=False,
-        ).replace("</", "<\\/"),
+        "DEMO_DATEN": json.dumps(VORFUEHRUNG, ensure_ascii=False).replace("</", "<\\/"),
+        "DEMO_STAND": h(stand()),
         "V_CSS": str(V_CSS),
         "V_JS": str(V_JS),
     }

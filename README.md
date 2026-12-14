@@ -12,7 +12,7 @@ Projektseite mit Vorführung und Beispielen: [poc.deutschkaemer.info/computerbas
 
 ## Was die Integration macht
 
-- **29 Feeds zur Wahl:** News (mit Notizen und Kommentaren), Tests & Berichte, Downloads und 26 Themen von Apps bis Wirtschaft. Gewählt wird bei der Einrichtung, ändern lässt sich die Auswahl über „Konfigurieren“.
+- **29 Feeds zur Wahl:** News (alle Meldungen, dazu neue Tests und Berichte), Tests & Berichte, Downloads (neue Programmversionen) und 26 Themen von Apps bis Wirtschaft. Gewählt wird bei der Einrichtung, ändern lässt sich die Auswahl über „Konfigurieren“.
 - **Je Feed ein Gerät** mit drei Entitäten:
 
   | Entität | Inhalt |
@@ -47,7 +47,7 @@ Dann Einstellungen → Geräte & Dienste → Integration hinzufügen → „Comp
 
 1. Die beiden feedparser-Einträge für ComputerBase (Einstellungen → Geräte & Dienste → feedparser) und `packages/computerbase.yaml` entfernen, dann Home Assistant neu starten. Erst dann sind `sensor.computerbase_news` und `sensor.computerbase_artikel` frei.
 2. Die Integration wie oben installieren und einrichten; News und Tests & Berichte sind voreingestellt. Beide Sensoren sind wieder da, mit denselben Schlüsseln im Attribut `entries`.
-3. Die alte Karte durch die neue ersetzen (siehe unten). Die Schalter `input_boolean.computerbase_show_news` und `input_boolean.computerbase_show_artikel` entfallen, die Karte blendet Feeds selbst ein und aus. Aus `input_number.computerbase_count` wird `number.computerbase_count`.
+3. Die alte Karte durch die neue ersetzen (siehe unten). Die Schalter `input_boolean.computerbase_show_news` und `input_boolean.computerbase_show_artikel` entfallen, die Karte blendet Arten und Feeds selbst ein und aus. Aus `input_number.computerbase_count` wird `number.computerbase_count`.
 4. Die Template-Sensoren `sensor.neueste_computerbase_news` und `sensor.neuester_computerbase_bericht` heißen jetzt `sensor.computerbase_news_neuester_beitrag` und `sensor.computerbase_artikel_neuester_beitrag`; für Automationen sind die Event-Entitäten und das Ereignis `computerbase_neuer_beitrag` der bessere Auslöser.
 
 ## Dashboard-Karte
@@ -60,6 +60,7 @@ entities:
   - sensor.computerbase_news
   - sensor.computerbase_artikel
 zusammen: true                      # eine gemeinsame Liste, sonst Reiter
+schalter: art                       # Schalter nach Art (News, Tests, Berichte, Downloads) oder: feed
 regler: true                        # Regler für die Anzahl in der Karte
 anzahl_entitaet: number.computerbase_count
 teaser: true                        # Anrisstext
@@ -67,7 +68,7 @@ art: true                           # News, Test, Bericht, Download vor dem Tite
 bilder: false                       # Vorschaubilder
 ```
 
-Welche Feeds in der gemeinsamen Liste zu sehen sind, merkt sich der Browser je Karte.
+Die Schalter blenden Arten ein und aus, unabhängig vom Feed: ComputerBase führt neue Tests auch im News-Feed, unter „News“ stehen deshalb nur Meldungen. Mit `schalter: feed` schalten sie stattdessen ganze Feeds. Die Auswahl merkt sich der Browser je Karte.
 
 ## Automationen
 
@@ -185,7 +186,7 @@ Brings news, tests, reports and downloads from [ComputerBase](https://www.comput
 - **One device per feed:** a sensor with the number of posts and all posts in the `entries` attribute (same keys as the former feedparser sensor plus type, topic, author and image; news and tests & reports keep `sensor.computerbase_news` and `sensor.computerbase_artikel`), a *latest post* sensor and a *new post* event entity with the types `news`, `test`, `bericht` (report) and `download`.
 - **Slider `number.computerbase_count`** for the number of posts shown in the card (replaces `input_number.computerbase_count`).
 - **Bus event `computerbase_neuer_beitrag`**, fired once per new post, even if it appears in several selected feeds.
-- **Dashboard card** `custom:computerbase-card`, loaded automatically: one merged list of several feeds with toggles to show or hide each feed (replaces the two `input_boolean` helpers), optional thumbnails, or tabs.
+- **Dashboard card** `custom:computerbase-card`, loaded automatically: one merged list of several feeds with toggles by type (news, tests, reports, downloads) or by feed (replaces the two `input_boolean` helpers), optional thumbnails, or tabs.
 - **Two blueprints** (notification, generic actions).
 
 Version 1.0.0 replaces the former YAML package with feedparser. To migrate, remove the two feedparser entries and `packages/computerbase.yaml`, restart, then install the integration through the Marketplace as a custom repository (`https://github.com/rony-x2/computerbase-home-assistant`, type “Integration”) or copy `custom_components/computerbase` to `/config/custom_components/`. Content and all rights belong to ComputerBase GmbH; unofficial and not affiliated with ComputerBase.

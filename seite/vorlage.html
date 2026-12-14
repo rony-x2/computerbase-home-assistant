@@ -65,12 +65,12 @@
       </div>
 
       <div class="gespraech vorfuehrung">
-        <div class="gespraech-kopf"><span class="lampe"></span>So sieht das aus<span class="v-hinweis">Beispieldaten</span></div>
+        <div class="gespraech-kopf"><span class="lampe"></span>So sieht das aus<span class="v-hinweis">Stand {{DEMO_STAND}}</span></div>
         <div class="ha-rahmen">
           <computerbase-card data-demo></computerbase-card>
           <noscript><p class="klein">Die Vorführung braucht JavaScript.</p></noscript>
         </div>
-        <p class="v-fuss">Die echte Karte aus der Integration, mit ausgedachten Beiträgen; Regler und Feed-Schalter funktionieren wie im Dashboard. Im eigenen Home Assistant stehen hier die aktuellen Beiträge von computerbase.de.</p>
+        <p class="v-fuss">Die echte Karte aus der Integration mit den Beiträgen aus News, Tests &amp; Berichte und Downloads von computerbase.de, Stand {{DEMO_STAND}}; Regler und Schalter funktionieren wie im Dashboard, unter „News“ stehen nur Meldungen, auch wenn ComputerBase einen Test zusätzlich im News-Feed führt; die Titel führen zum Beitrag. Im eigenen Home Assistant aktualisiert sich die Liste von selbst.</p>
       </div>
     </section>
 
@@ -153,6 +153,7 @@ entities:
   - sensor.computerbase_news
   - sensor.computerbase_artikel
 zusammen: true        # eine Liste, sonst Reiter
+schalter: art         # nach Art, oder: feed
 regler: true
 anzahl_entitaet: number.computerbase_count
 teaser: true
@@ -193,7 +194,7 @@ bilder: false</pre>
     <section class="block" id="feeds">
       <h2>Die Feeds zur Auswahl</h2>
       <div class="raster zwei">
-        <p class="breit">29 Feeds von ComputerBase stehen bei der Einrichtung zur Wahl: News (mit Notizen und Kommentaren), Tests &amp; Berichte, Downloads und 26 Themen von Apps bis Wirtschaft. Je Feed entsteht ein Gerät mit eigener Liste, neuestem Beitrag und Ereignis. Die Art jedes Beitrags – News, Test, Bericht oder Download – leitet die Integration aus Adresse und Titel ab.</p>
+        <p class="breit">29 Feeds von ComputerBase stehen bei der Einrichtung zur Wahl: News, Tests &amp; Berichte, Downloads und 26 Themen von Apps bis Wirtschaft. Der News-Feed enthält alle Meldungen und zusätzlich neue Tests und Berichte, die Themen-Feeds ebenso für ihr Gebiet; Downloads meldet neue Programmversionen. Je Feed entsteht ein Gerät mit eigener Liste, neuestem Beitrag und Ereignis. Die Art jedes Beitrags – News, Test, Bericht oder Download – leitet die Integration aus Adresse und Titel ab; danach richten sich die Schalter der Karte, und ein Beitrag aus mehreren Feeds erscheint nur einmal.</p>
         <article class="kachel">
           <ul class="feedliste">
 {{FEEDS}}
@@ -213,7 +214,7 @@ bilder: false</pre>
         <div class="hinweisbox">
           <h2>Quelle und Rechte</h2>
           <p>Inhalte: <a href="https://www.computerbase.de">computerbase.de</a> (ComputerBase GmbH). Die Beiträge und alle Rechte daran liegen bei ComputerBase; es gelten deren Bedingungen für die öffentlichen Feeds. Die Integration zeigt Titel, einen kurzen Anrisstext und auf Wunsch das Vorschaubild und verlinkt auf den Beitrag.</p>
-          <p><strong>Bearbeitung:</strong> Dennis Deutschkämer. Inoffiziell und nicht mit ComputerBase verbunden. Die Vorführung auf dieser Seite nutzt ausgedachte Beispielbeiträge.</p>
+          <p><strong>Bearbeitung:</strong> Dennis Deutschkämer. Inoffiziell und nicht mit ComputerBase verbunden. Die Vorführung zeigt Titel und Anrisstexte aus den öffentlichen Feeds von computerbase.de mit Verweis auf den jeweiligen Beitrag; die Rechte an den Beiträgen liegen bei ComputerBase.</p>
         </div>
       </div>
     </section>
@@ -232,7 +233,7 @@ bilder: false</pre>
         <ul class="qt-teile">
           <li><b>Abruf und Erkennung</b><span>Atom-Feeds parallel lesen, neue Beiträge erkennen und einmal melden</span><code>coordinator.py · feed.py</code></li>
           <li><b>Entitäten</b><span>Sensoren, Ereignis und Regler, Einrichtung über die Oberfläche</span><code>sensor.py · event.py · number.py</code></li>
-          <li><b>Karte</b><span>Web-Element mit Regler, Feed-Schaltern und Editor</span><code>frontend/computerbase-card.js</code></li>
+          <li><b>Karte</b><span>Web-Element mit Regler, Schaltern nach Art oder Feed und Editor</span><code>frontend/computerbase-card.js</code></li>
           <li><b>Vorlagen</b><span>Benachrichtigung und Aktionen</span><code>blueprints/</code></li>
         </ul>
       </div>
@@ -247,7 +248,7 @@ bilder: false</pre>
         </div>
         <div>
           <h3>Diese Seite</h3>
-          <p>Die Vorführung läuft vollständig im Browser mit Beispieldaten und lädt nichts nach. Es wird kein Cookie gesetzt. Die Seite liegt bei der Hetzner Online GmbH, die nur die für den Betrieb nötigen Server-Protokolle führt. Verantwortlich ist Dennis Deutschkämer, Anschrift im <a href="https://plenarprotokolle.digital/impressum.php">Impressum von plenarprotokolle.digital</a>.</p>
+          <p>Die Vorführung läuft vollständig im Browser mit einem gespeicherten Abzug der Feeds und lädt nichts nach, auch keine Bilder von computerbase.de. Es wird kein Cookie gesetzt. Die Seite liegt bei der Hetzner Online GmbH, die nur die für den Betrieb nötigen Server-Protokolle führt. Verantwortlich ist Dennis Deutschkämer, Anschrift im <a href="https://plenarprotokolle.digital/impressum.php">Impressum von plenarprotokolle.digital</a>.</p>
         </div>
         <div>
           <h3>GitHub</h3>
