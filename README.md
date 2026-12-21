@@ -8,6 +8,8 @@ Projektseite mit Vorführung und Beispielen: [poc.deutschkaemer.info/computerbas
 
 *English version below.*
 
+> **Inoffizielles Community-Projekt.** Diese Integration stammt nicht von ComputerBase und wird von ComputerBase nicht unterstützt. Fragen, Fehler und Wünsche bitte als [Issue](https://github.com/rony-x2/computerbase-home-assistant/issues) hier, nicht an ComputerBase. Das Favicon von ComputerBase dient mit freundlicher Genehmigung der ComputerBase GmbH als Symbol der Integration.
+
 > **Ab Version 1.0.0 eine eigene Integration** statt eines YAML-Pakets mit feedparser: Einrichtung über die Oberfläche, installierbar über den Marketplace. Wer das Paket bisher nutzt, findet unten den [Umstieg](#umstieg-vom-yaml-paket).
 
 ## Was die Integration macht
@@ -173,7 +175,9 @@ Dazu 26 Themen-Feeds unter `https://www.computerbase.de/news/<kennung>/index.ato
 
 ## Hinweise
 
-- Die Beiträge und alle Rechte daran liegen bei der ComputerBase GmbH; es gelten deren Bedingungen für die öffentlichen Feeds. Die Integration zeigt Titel, Anrisstext und auf Wunsch das Vorschaubild und verlinkt auf den Beitrag. Inoffiziell und nicht mit ComputerBase verbunden.
+- Die Beiträge und alle Rechte daran liegen bei der ComputerBase GmbH; es gelten deren Bedingungen für die öffentlichen Feeds. Die Integration zeigt Titel, Anrisstext und auf Wunsch das Vorschaubild und verlinkt auf den Beitrag.
+- Inoffizielles Community-Projekt, nicht von ComputerBase und ohne Unterstützung durch ComputerBase.
+- Symbol: das Favicon von ComputerBase, Eigentum der ComputerBase GmbH. ComputerBase hat die Verwendung für diese Integration erlaubt; die Erlaubnis gilt nur hierfür und kann widerrufen werden. Für Forks und andere Projekte gilt sie nicht.
 - Fehler und Wünsche bitte als [Issue](https://github.com/rony-x2/computerbase-home-assistant/issues).
 
 ---
@@ -189,7 +193,7 @@ Brings news, tests, reports and downloads from [ComputerBase](https://www.comput
 - **Dashboard card** `custom:computerbase-card`, loaded automatically: one merged list of several feeds with toggles by type (news, tests, reports, downloads) or by feed (replaces the two `input_boolean` helpers), optional thumbnails, or tabs.
 - **Two blueprints** (notification, generic actions).
 
-Version 1.0.0 replaces the former YAML package with feedparser. To migrate, remove the two feedparser entries and `packages/computerbase.yaml`, restart, then install the integration through the Marketplace as a custom repository (`https://github.com/rony-x2/computerbase-home-assistant`, type “Integration”) or copy `custom_components/computerbase` to `/config/custom_components/`. Content and all rights belong to ComputerBase GmbH; unofficial and not affiliated with ComputerBase.
+Version 1.0.0 replaces the former YAML package with feedparser. To migrate, remove the two feedparser entries and `packages/computerbase.yaml`, restart, then install the integration through the Marketplace as a custom repository (`https://github.com/rony-x2/computerbase-home-assistant`, type “Integration”) or copy `custom_components/computerbase` to `/config/custom_components/`. Content and all rights belong to ComputerBase GmbH. **Unofficial community project**, not made or supported by ComputerBase; please report issues here, not to ComputerBase. The ComputerBase favicon is used as the integration icon with kind permission of ComputerBase GmbH; the permission covers this integration only and may be revoked.
 
 ## Lizenz
 

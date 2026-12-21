@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "ComputerBase einrichten",
-        "description": "Wähle die Feeds von ComputerBase ({seite}), die in Home Assistant erscheinen sollen. News und Tests & Berichte behalten die Entitäts-IDs des früheren YAML-Pakets (sensor.computerbase_news, sensor.computerbase_artikel).",
+        "description": "Wähle die Feeds von ComputerBase ({seite}), die in Home Assistant erscheinen sollen. News und Tests & Berichte behalten die Entitäts-IDs des früheren YAML-Pakets (sensor.computerbase_news, sensor.computerbase_artikel). Inoffizielles Community-Projekt, nicht von ComputerBase und ohne Unterstützung durch ComputerBase.",
         "data": {
           "feeds": "Feeds",
           "intervall": "Abrufabstand"

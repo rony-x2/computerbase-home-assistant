@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an diesem Projekt. Das Format folgt
 [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen
 [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.2.0] – 2026-12-21
+
+### Geändert
+- Symbol: Die Integration zeigt jetzt das Favicon von ComputerBase, in Home Assistant (hell und dunkel) und im Kopf der Karte, dort passend zum aktiven Theme. ComputerBase hat die Verwendung für diese Integration erlaubt; die Erlaubnis ist widerruflich und gilt nicht für Forks oder andere Projekte.
+- Hinweise in README, Einrichtungsdialog und Projektseite: inoffizielles Community-Projekt, nicht von ComputerBase und ohne Unterstützung durch ComputerBase; Fragen und Fehler bitte als Issue hier.
+
 ## [1.1.0] – 2026-12-14
 
 ### Hinzugefügt
@@ -46,5 +52,6 @@ Aus dem YAML-Paket wird eine eigene Integration, installierbar über den Marketp
 - Automations-Vorlagen für Benachrichtigung (mit Bild) und eigene Aktionen.
 - Tests, Prüfung mit hassfest und HACS-Action, `hacs.json`, Markenbilder, Projektseite.
 
+[1.2.0]: https://github.com/rony-x2/computerbase-home-assistant/releases/tag/1.2.0
 [1.1.0]: https://github.com/rony-x2/computerbase-home-assistant/releases/tag/1.1.0
 [1.0.0]: https://github.com/rony-x2/computerbase-home-assistant/releases/tag/1.0.0

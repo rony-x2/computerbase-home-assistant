@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Zeichen der Integration (Chip auf eigenem Orange) als PNG für brand/ rendern."""
+"""Zeichen der Integration als PNG für brand/ rendern: das Favicon von ComputerBase, hell und dunkel.
+
+Quelle: https://www.computerbase.de/favicon.svg (Kopie in werkzeuge/computerbase-favicon.svg).
+Das Favicon gehört der ComputerBase GmbH. Die Verwendung für diese Integration hat ComputerBase am
+21.12.2026 erlaubt, unter der Bedingung, dass Beschreibung und Repository das Projekt klar als inoffizielles
+Community-Projekt ausweisen; die Erlaubnis ist widerruflich. Für andere Zwecke gilt sie nicht.
+
+Das SVG bringt eine eigene dunkle Fassung mit (prefers-color-scheme: dark); daraus entstehen dark_icon*.png.
+"""
 
 import asyncio
 from pathlib import Path
+import re
 
-FARBE = "#e8580c"
-SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
-    f'<rect width="24" height="24" rx="5.5" fill="{FARBE}"/>'
-    '<g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
-    '<rect x="7" y="7" width="10" height="10" rx="1.6"/>'
-    '<path d="M10 10h4v4h-4zM9.5 4.5V7M14.5 4.5V7M9.5 17v2.5M14.5 17v2.5M4.5 9.5H7M4.5 14.5H7M17 9.5h2.5M17 14.5h2.5"/>'
-    "</g></svg>"
-)
-ZIEL = Path(__file__).resolve().parent.parent / "custom_components" / "computerbase" / "brand"
+HIER = Path(__file__).resolve().parent
+SVG = (HIER / "computerbase-favicon.svg").read_text(encoding="utf-8")
+ZIEL = HIER.parent / "custom_components" / "computerbase" / "brand"
 
 
 async def main() -> None:
@@ -22,11 +24,12 @@ async def main() -> None:
     ZIEL.mkdir(exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for name, px in (("icon.png", 256), ("icon@2x.png", 512)):
-            seite = await b.new_page(viewport={"width": px, "height": px})
-            svg = SVG.replace("<svg ", f'<svg width="{px}" height="{px}" ', 1)
-            await seite.set_content(f'<html><body style="margin:0;background:transparent">{svg}</body></html>')
-            await seite.screenshot(path=str(ZIEL / name), omit_background=True)
+        for schema, vorsilbe in (("light", ""), ("dark", "dark_")):
+            for name, px in (("icon.png", 256), ("icon@2x.png", 512)):
+                seite = await b.new_page(viewport={"width": px, "height": px}, color_scheme=schema)
+                svg = re.sub(r'width="64" height="64"', f'width="{px}" height="{px}" viewBox="0 0 64 64"', SVG, count=1)
+                await seite.set_content(f'<html><body style="margin:0;background:transparent">{svg}</body></html>')
+                await seite.screenshot(path=str(ZIEL / f"{vorsilbe}{name}"), omit_background=True)
         await b.close()
 
 

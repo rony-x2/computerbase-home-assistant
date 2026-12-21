@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Set up ComputerBase",
-        "description": "Choose the ComputerBase feeds ({seite}) to show in Home Assistant. News and tests & reports keep the entity IDs of the former YAML package (sensor.computerbase_news, sensor.computerbase_artikel).",
+        "description": "Choose the ComputerBase feeds ({seite}) to show in Home Assistant. News and tests & reports keep the entity IDs of the former YAML package (sensor.computerbase_news, sensor.computerbase_artikel). Unofficial community project, not made or supported by ComputerBase.",
         "data": {
           "feeds": "Feeds",
           "intervall": "Polling interval"
